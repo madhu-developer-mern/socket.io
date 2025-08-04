@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Socket.IO Example</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <input id="msg" placeholder="Type a message" />
+    <button onclick="sendMessage()">Send</button>
+    <ul id="chat"></ul>
+
+    <script>
+        const socket = io("http://localhost:3000");
+
+        socket.on("connect", () => {
+            console.log("Connected:", socket.id);
+        });
+
+        socket.on("chat", (msg) => {
+            const li = document.createElement("li");
+            li.textContent = msg;
+            document.getElementById("chat").appendChild(li);
+        });
+
+        function sendMessage() {
+            const msg = document.getElementById("msg").value;
+            socket.emit("chat", msg);
+        }
+    </script>
+</body>
+</html>
